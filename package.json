@@ -1,0 +1,16 @@
+{
+  "name": "compras-lambdas",
+  "version": "1.0.0",
+  "description": "Lambdas para compras",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"no tests\"",
+    "dev": "http-server . -p 5500 -c-1"
+  },
+  "dependencies": {
+    "aws-sdk": "^2.1400.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

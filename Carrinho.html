@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="5087847.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+</head>
+<body onload="carregarCarrinho()">
+    <div class="cabecalho">
+        <ul>
+            <li>
+                <p style="font-family:'Amazon Ember',Arial,sans-serif;font-size:24px;color:#232f3e;">Amazon Carrinho <img src="5087847.png" height="20px" style="vertical-align:middle;margin-left:4px;"></p>
+            </li>
+            <li style="float:right"><a class="active" href="Produtos.html"><i class="bi bi-box"></i> Produtos</a></li>
+        </ul>
+    </div>
+    <div class="tituloCad">
+        <h2>Meu Carrinho</h2>
+    </div>
+    <div class="lista">
+        <table class="table table-bordered table-hover text-center align-middle" style="background:#fff;border-radius:12px;overflow:hidden;">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Unidade</th>
+                    <th>Quantidade</th>
+                    <th>Código de Barras</th>
+                    <th>Remover</th>
+                </tr>
+            </thead>
+            <tbody id="bodyCarrinho"></tbody>
+        </table>
+    </div>
+    <div class="botaoEnviar mt-3">
+        <button id="btnFinalizar" class="btn" style="background:#FF9900;color:#232f3e;font-weight:bold;border-radius:20px;" onclick="finalizarCompra()">
+            <i class="bi bi-cart-check"></i> Finalizar Compra
+        </button>
+    </div>
+    <script src="API.js"></script>
+    <script src="carrinho.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
