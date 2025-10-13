@@ -1,0 +1,136 @@
+service: compras-serverless
+
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-2
+  environment:
+    BUCKET_NAME: { Ref: Bucket }
+    SQS_URL: { Ref: PurchaseQueue } # Substituído depois com Outputs
+    SNS_ARN: { Ref: PurchaseTopic } # Substituído depois
+    TABLE_NAME: ${self:service}-${opt:stage, 'dev'}-produtos
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - s3:GetObject
+            - s3:PutObject
+          Resource:
+            - Fn::Join:
+                - ''
+                - - 'arn:aws:s3:::'
+                  - { Ref: Bucket }
+                  - '/*'
+        - Effect: Allow
+          Action:
+            - sqs:SendMessage
+            - sqs:ReceiveMessage
+            - sqs:DeleteMessage
+          Resource: "*"
+        - Effect: Allow
+          Action:
+            - sns:Publish
+          Resource: "*"
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:GetItem
+            - dynamodb:Scan
+          Resource:
+            - arn:aws:dynamodb:${self:provider.region}:*:table/${self:service}-${opt:stage, 'dev'}-produtos
+            - arn:aws:dynamodb:${self:provider.region}:*:table/${self:service}-${opt:stage, 'dev'}-compras
+
+functions:
+  lambdaCarrinho:
+    handler: lambdaCarrinho.handler
+    events:
+      - http:
+          path: produtos
+          method: get
+          cors: true
+      - http:
+          path: produtos
+          method: post
+          cors: true
+      - http:
+          path: produtos
+          method: put
+          cors: true
+      - http:
+          path: produtos
+          method: delete
+          cors: true
+  lambdaCheckout:
+    handler: lambdaCheckout.handler
+    environment:
+      TABLE_NAME: ${self:service}-${opt:stage, 'dev'}-compras
+      SNS_ARN: { Ref: PurchaseTopic }
+    events:
+      - http:
+          path: checkout
+          method: post
+          cors: true
+  lambdaWorker:
+    handler: lambdaWorker.handler
+    events:
+      - sqs:
+          arn:
+            Fn::GetAtt:
+              - PurchaseQueue
+              - Arn
+
+resources:
+  Resources:
+    ProdutosTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:service}-${opt:stage, 'dev'}-produtos
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: codigo
+            AttributeType: N
+        KeySchema:
+          - AttributeName: codigo
+            KeyType: HASH
+    ComprasTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:service}-${opt:stage, 'dev'}-compras
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+    PurchaseQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: ${self:service}-${opt:stage, 'dev'}-queue
+
+    PurchaseTopic:
+      Type: AWS::SNS::Topic
+      Properties:
+        TopicName: ${self:service}-${opt:stage, 'dev'}-topic
+
+    Bucket:
+      Type: AWS::S3::Bucket
+      Properties: {}
+
+  Outputs:
+    ProdutosTableName:
+      Value: ${self:service}-${opt:stage, 'dev'}-produtos
+    SQSUrl:
+      Value:
+        Ref: PurchaseQueue
+    SNSArn:
+      Value:
+        Ref: PurchaseTopic
+    BucketName:
+      Value:
+        Ref: Bucket

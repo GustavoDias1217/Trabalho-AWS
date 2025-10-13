@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Carrinho - Cadastro</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="5087847.png" type="image/png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+  </head>
+
+  <body>
+    <div class="cabecalho">
+      <ul>
+        <li>
+          <p style="font-family:'Amazon Ember',Arial,sans-serif;font-size:24px;color:#232f3e;">Amazon Carrinho <img src="5087847.png" height="20px" style="vertical-align:middle;margin-left:4px;"></p>
+        </li>
+        <li style="float: right">
+          <a class="active" href="Cadastro.html"><i class="bi bi-pencil-square"></i> Cadastro</a>
+        </li>
+        <li style="float: right">
+          <a class="active" href="Produtos.html"><i class="bi bi-box"></i> Produtos</a>
+        </li>
+        <li style="float: right">
+          <a class="active" href="Carrinho.html"><i class="bi bi-cart"></i> Carrinho</a>
+        </li>
+      </ul>
+    </div>
+    <div class="tituloCad">
+      <h2>Cadastro de Produtos</h2>
+    </div>
+    <div class="container col-md-3 cadastro">
+      <div class="row" onload="editar(codigo)">
+        <div class="card p-3 border-0" style="background:transparent;box-shadow:none;">
+          <div class="input-block mb-3">
+            <label for="codigo" class="form-label">Código</label>
+            <input id="codigo" class="form-control col-md-3" type="number" disabled placeholder="Gerado automaticamente" />
+          </div>
+          <div class="input-block mb-3">
+            <label for="nome" class="form-label">Nome do Produto <span style="color:#FF9900">*</span></label>
+            <input id="nome" class="form-control" type="text" />
+          </div>
+          <div class="input-block mb-3">
+            <label for="unidade" class="form-label">Unidade <span style="color:#FF9900">*</span></label>
+            <select id="unidade" class="form-select">
+              <option></option>
+              <option>Un</option>
+              <option>Kg</option>
+              <option>Lt</option>
+              <option>Mt</option>
+              <option>Pc</option>
+            </select>
+          </div>
+          <div class="input-block mb-3">
+            <label for="quantidade" class="form-label">Quantidade <span style="color:#FF9900">*</span></label>
+            <input id="quantidade" class="form-control" type="number" />
+          </div>
+          <div class="input-block mb-3">
+            <label for="codBarra" class="form-label">Código de Barras</label>
+            <input id="codBarra" class="form-control" type="text" placeholder="Gerado automaticamente se vazio" />
+          </div>
+        </div>
+        <p style="color:#232f3e;font-size:15px;">Campos com <span style="color:#FF9900">*</span> são obrigatórios</p>
+        <div class="d-flex justify-content-center">
+          <button class="m-1 btn" style="background:#FF9900;color:#232f3e;font-weight:bold;border-radius:20px;" onclick="salvarProdutoCadastro()">
+            <i class="bi bi-plus-circle"></i> Criar Produto
+          </button>
+          <button class="m-1 btn" style="background:#FF9900;color:#232f3e;font-weight:bold;border-radius:20px;" onclick="novo()">
+            <i class="bi bi-plus-circle"></i> Novo
+          </button>
+        </div>
+      </div>
+    </div>
+  <script src="API.js"></script>
+  <script src="funcoes.js"></script>
+  <script>
+    function salvarProdutoCadastro() {
+      try {
+        salvar();
+        setTimeout(function() {
+          window.location.href = 'Produtos.html';
+        }, 800);
+      } catch (e) {
+        alert('Erro ao criar produto: ' + (e.message || e));
+      }
+    }
+  </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Obtém o código do produto da URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const codigo = urlParams.get("codigo");
+
+      // Verifica se existe um código válido na URL
+      if (codigo) {
+  // Carrega o produto com o código correspondente
+  const produto = controladorProduto.getProduto(codigo);
+
+  // Preenche os campos de entrada de dados com as informações do produto
+  document.getElementById("codigo").value = produto.codigo;
+  document.getElementById("nome").value = produto.nome;
+  document.getElementById("unidade").value = produto.unidade;
+  document.getElementById("quantidade").value = produto.quantidade;
+  if (produto.codBarra && document.getElementById("codBarra")) {
+    document.getElementById("codBarra").value = produto.codBarra;
+  }
+      }
+    </script>
+  </body>
+</html>

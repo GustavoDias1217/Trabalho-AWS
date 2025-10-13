@@ -1,0 +1,202 @@
+body {
+    font-family: sans-serif;
+
+    body {
+        font-family: "Amazon Ember", Arial, Helvetica, sans-serif;
+        background-color: #f3f3f3;
+        padding: 0;
+        margin: 0;
+    }
+
+
+    .cabecalho {
+        background-color: #FF9900;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        padding: 0;
+    }
+    .cabecalho ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+
+    li {
+        color: #232f3e;
+        float: left;
+        font-weight: bold;
+    }
+
+
+    li p {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 15px 0 0 10px;
+        color: #232f3e;
+    }
+
+
+    li a {
+        display: block;
+        color: #232f3e;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 6px;
+        transition: background 0.2s;
+    }
+
+
+    li a:hover {
+        background-color: #f7ca00;
+        color: #232f3e;
+    }
+
+
+    .cadastro {
+        border-radius: 12px;
+        margin: 40px auto;
+        width: 35%;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        padding: 32px 24px;
+    }
+
+
+    .tituloCad {
+        text-align: center;
+        font-size: 28px;
+        color: #232f3e;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+
+    .cadastro button {
+        border-radius: 20px;
+        margin-left: 8px;
+        width: 120px;
+        background: #FF9900;
+        color: #232f3e;
+        font-weight: bold;
+        border: none;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        transition: background 0.2s;
+    }
+    .cadastro button:hover {
+        background: #f7ca00;
+        color: #232f3e;
+    }
+
+
+    p {
+        text-align: center;
+        color: #232f3e;
+    }
+
+
+    tbody input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #FF9900;
+        border-radius: 10px;
+        outline: none;
+        cursor: pointer;
+    }
+
+
+    tbody input[type="checkbox"]:checked {
+        background-color: #FF9900;
+    }
+
+
+    .botaoEnviar {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+    }
+
+
+    .botaoEnviar button {
+        border-radius: 20px;
+        width: 120px;
+        background: #FF9900;
+        color: #232f3e;
+        font-weight: bold;
+        border: none;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        transition: background 0.2s;
+    }
+    .botaoEnviar button:hover {
+        background: #f7ca00;
+        color: #232f3e;
+    }
+
+
+    .coletado {
+        text-decoration: line-through #FF9900;
+    }
+
+
+    .cadastro {
+        overflow: hidden;
+        animation: fade 0.2s;
+    }
+
+    /* ...existing code... */
+    animation: move 400ms;
+
+    .lista {
+        overflow: hidden;
+        animation: fade 0.2s;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        margin: 40px auto;
+        padding: 24px;
+    }
+@keyframes move {
+
+    .lista tr {
+        animation: move 500ms;
+        border-bottom: 1px solid #eee;
+    }
+    }
+    /* ...existing code... */
+    animation: fade 0.2s;
+}
+
+.lista tr {
+    animation: move 500ms;
+}
+
+@keyframes move {
+    from {
+        opacity: 0;
+        transform: translateX(-35%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0%);
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
